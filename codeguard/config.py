@@ -17,3 +17,4 @@ if not SECRET_KEY:
     # but tokens stop working on restart and across multiple processes.
     SECRET_KEY = secrets.token_urlsafe(32)
     log.warning("SECRET_KEY is not set; using a random key for this process only.")
+RUN_INLINE = os.getenv("RUN_INLINE", "0") == "1"  # serverless: run the job before responding

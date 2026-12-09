@@ -79,7 +79,10 @@ def create_job(
     db.add(job)
     db.commit()  # commit BEFORE queueing, so the worker can always find the row
 
-    if config.USE_CELERY:
+    if config.RUN_INLINE:
+        run_job(job.id)  # serverless (Vercel): finish the work inside this request
+        db.refresh(job)
+    elif config.USE_CELERY:
         try:
             from .worker import run_job_task
             run_job_task.delay(job.id)

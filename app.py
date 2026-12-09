@@ -1,0 +1,1 @@
+from codeguard.api import app  # Vercel looks for a FastAPI instance named "app" here
